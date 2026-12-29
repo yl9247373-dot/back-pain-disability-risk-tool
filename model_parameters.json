@@ -1,0 +1,314 @@
+{
+  "schema_version": "5.0.0-digital-health-standalone",
+  "outcome": "Fixed 4.0-year competing-risk cumulative incidence of moderate-to-severe common 5-item BADL disability (>=2 of 5 items)",
+  "cohorts": {
+    "charls": "China (CHARLS)",
+    "hrs": "United States (HRS)",
+    "elsa": "England (ELSA)"
+  },
+  "handgrip_cutoffs_kg": {
+    "charls": {
+      "standard": "AWGS 2019",
+      "male": 28.0,
+      "female": 18.0
+    },
+    "hrs": {
+      "standard": "EWGSOP2",
+      "male": 27.0,
+      "female": 16.0
+    },
+    "elsa": {
+      "standard": "EWGSOP2",
+      "male": 27.0,
+      "female": 16.0
+    }
+  },
+  "triage_thresholds": {
+    "low_max": 0.1,
+    "moderate_max": 0.2,
+    "primary_referral": 0.2,
+    "equity_safeguard_cutoff": 0.15,
+    "equity_safeguard_strata": [
+      {
+        "region": "hrs",
+        "age_min": 50,
+        "age_max": 64,
+        "note": "US adults aged 50-64 yr (post-recal intercept +0.451; 15% cutoff cuts FNR 76.5% -> 60.1%, FPR 8.9%)"
+      },
+      {
+        "region": "elsa",
+        "sex": "male",
+        "note": "English men (post-recal intercept +0.409; 15% cutoff cuts FNR 68.8% -> 53.0%, FPR 16.8%)"
+      }
+    ]
+  },
+  "full_25_model": {
+    "feature_order": [
+      "age_years",
+      "bmi_kg_m2",
+      "max_grip_kg",
+      "cesd_prop",
+      "episodic_memory_prop",
+      "comorbidity_count",
+      "baseline_iadl_count",
+      "female",
+      "unmarried_or_widowed",
+      "living_alone",
+      "edu_tier",
+      "mild_baseline_badl",
+      "low_grip_sarcopenia",
+      "difficulty_stooping",
+      "difficulty_chair_rise",
+      "difficulty_lifting",
+      "difficulty_climbing",
+      "difficulty_walking_100m",
+      "difficulty_arm_reach",
+      "difficulty_coin_pickup",
+      "urinary_incontinence",
+      "arthritis",
+      "poor_or_fair_srh",
+      "vision_impairment",
+      "hearing_impairment"
+    ],
+    "continuous_features": [
+      "age_years",
+      "bmi_kg_m2",
+      "max_grip_kg",
+      "cesd_prop",
+      "episodic_memory_prop",
+      "comorbidity_count",
+      "baseline_iadl_count"
+    ],
+    "categorical_features": [
+      "female",
+      "unmarried_or_widowed",
+      "living_alone",
+      "edu_tier",
+      "mild_baseline_badl",
+      "low_grip_sarcopenia",
+      "difficulty_stooping",
+      "difficulty_chair_rise",
+      "difficulty_lifting",
+      "difficulty_climbing",
+      "difficulty_walking_100m",
+      "difficulty_arm_reach",
+      "difficulty_coin_pickup",
+      "urinary_incontinence",
+      "arthritis",
+      "poor_or_fair_srh",
+      "vision_impairment",
+      "hearing_impairment"
+    ],
+    "intercept": -2.768447782981883,
+    "coefficients": {
+      "age_years": 0.28057541947931636,
+      "bmi_kg_m2": 0.08186408875753773,
+      "max_grip_kg": -0.1455116042116003,
+      "cesd_prop": 0.1922431100551121,
+      "episodic_memory_prop": 0.02992610103556769,
+      "comorbidity_count": 0.13658761553995738,
+      "baseline_iadl_count": 0.09292575583702962,
+      "female": 0.07923821237013191,
+      "unmarried_or_widowed": 0.018350486335367382,
+      "living_alone": 0.13882768593800168,
+      "edu_tier": -0.2259263703606893,
+      "mild_baseline_badl": 0.20727072413525668,
+      "low_grip_sarcopenia": 0.12161960326875758,
+      "difficulty_stooping": 0.0973270680416192,
+      "difficulty_chair_rise": 0.2651075437599584,
+      "difficulty_lifting": 0.05680490690180228,
+      "difficulty_climbing": 0.20234682280425692,
+      "difficulty_walking_100m": 0.301680466288539,
+      "difficulty_arm_reach": 0.19927126131701275,
+      "difficulty_coin_pickup": 0.2198529040057465,
+      "urinary_incontinence": 0.05565088307823994,
+      "arthritis": 0.24787772314870749,
+      "poor_or_fair_srh": 0.29205320615496627,
+      "vision_impairment": -0.051189912846921995,
+      "hearing_impairment": 0.08378424674031104
+    },
+    "scaler_mean": {
+      "age_years": 61.24144538735286,
+      "bmi_kg_m2": 23.42843776362106,
+      "max_grip_kg": 29.660534814456007,
+      "cesd_prop": 0.38311765355965793,
+      "episodic_memory_prop": 0.3243899339186695,
+      "comorbidity_count": 1.3241486037252408,
+      "baseline_iadl_count": 0.40007598534617345
+    },
+    "scaler_sd": {
+      "age_years": 8.335509172126018,
+      "bmi_kg_m2": 3.4567073124642227,
+      "max_grip_kg": 8.7619624524488,
+      "cesd_prop": 0.2118455352899918,
+      "episodic_memory_prop": 0.15836832504845508,
+      "comorbidity_count": 1.0793459947259485,
+      "baseline_iadl_count": 0.7798418528277182
+    },
+    "default_continuous_median": {
+      "age_years": 60.0,
+      "bmi_kg_m2": 23.08698844909668,
+      "max_grip_kg": 28.84999942779541,
+      "cesd_prop": 0.36666666666666664,
+      "episodic_memory_prop": 0.3,
+      "comorbidity_count": 1.0,
+      "baseline_iadl_count": 0.0
+    },
+    "default_categorical_mode": {
+      "female": 1.0,
+      "unmarried_or_widowed": 0.0,
+      "living_alone": 0.0,
+      "edu_tier": 0.0,
+      "mild_baseline_badl": 0.0,
+      "low_grip_sarcopenia": "derived_from_handgrip",
+      "difficulty_stooping": 1.0,
+      "difficulty_chair_rise": 0.0,
+      "difficulty_lifting": 0.0,
+      "difficulty_climbing": 1.0,
+      "difficulty_walking_100m": 0.0,
+      "difficulty_arm_reach": 0.0,
+      "difficulty_coin_pickup": 0.0,
+      "urinary_incontinence": 0.0,
+      "arthritis": 1.0,
+      "poor_or_fair_srh": 0.0,
+      "vision_impairment": 0.0,
+      "hearing_impairment": 0.0
+    },
+    "charls_training_transformed_mean_for_shap": {
+      "age_years": -0.004133743526231745,
+      "bmi_kg_m2": 0.0038710507949155496,
+      "max_grip_kg": -0.0006762639867656714,
+      "cesd_prop": -0.0056496696859668506,
+      "episodic_memory_prop": 0.00030360067930601824,
+      "comorbidity_count": 0.003844729782513917,
+      "baseline_iadl_count": -0.004585842895137902,
+      "female": 0.6076287009869299,
+      "unmarried_or_widowed": 0.15177380634835957,
+      "living_alone": 0.05254734595892238,
+      "edu_tier": 0.07922112563350227,
+      "mild_baseline_badl": 0.2131234995998933,
+      "low_grip_sarcopenia": 0.12963456921845826,
+      "difficulty_stooping": 0.507868765004001,
+      "difficulty_chair_rise": 0.46919178447586024,
+      "difficulty_lifting": 0.18191517738063484,
+      "difficulty_climbing": 0.6156308348893038,
+      "difficulty_walking_100m": 0.05601493731661777,
+      "difficulty_arm_reach": 0.1413710322752734,
+      "difficulty_coin_pickup": 0.045878901040277406,
+      "urinary_incontinence": 0.05494798612963457,
+      "arthritis": 0.5657508668978394,
+      "poor_or_fair_srh": 0.43504934649239796,
+      "vision_impairment": 0.4803947719391838,
+      "hearing_impairment": 0.19978660976260337
+    },
+    "country_recalibration": {
+      "charls": {
+        "alpha": 0.0,
+        "beta": 1.0
+      },
+      "hrs": {
+        "alpha": -0.7863,
+        "beta": 0.9334
+      },
+      "elsa": {
+        "alpha": -0.3592,
+        "beta": 0.899
+      }
+    }
+  },
+  "rapid_10_model": {
+    "feature_order": [
+      "age_years",
+      "max_grip_kg",
+      "cesd_prop",
+      "comorbidity_count",
+      "baseline_iadl_count",
+      "mild_baseline_badl",
+      "difficulty_chair_rise",
+      "difficulty_climbing",
+      "arthritis",
+      "poor_or_fair_srh"
+    ],
+    "continuous_features": [
+      "age_years",
+      "max_grip_kg",
+      "cesd_prop",
+      "comorbidity_count",
+      "baseline_iadl_count"
+    ],
+    "categorical_features": [
+      "mild_baseline_badl",
+      "difficulty_chair_rise",
+      "difficulty_climbing",
+      "arthritis",
+      "poor_or_fair_srh"
+    ],
+    "intercept": -2.6789916635590543,
+    "coefficients": {
+      "age_years": 0.28381222205460677,
+      "max_grip_kg": -0.1979653222061442,
+      "cesd_prop": 0.19231557217655626,
+      "comorbidity_count": 0.16017218837039549,
+      "baseline_iadl_count": 0.1087680208198241,
+      "mild_baseline_badl": 0.2727253850372516,
+      "difficulty_chair_rise": 0.3143393382886583,
+      "difficulty_climbing": 0.26256584324097554,
+      "arthritis": 0.25867368056628653,
+      "poor_or_fair_srh": 0.3042078295605572
+    },
+    "scaler_mean": {
+      "age_years": 61.24144538735286,
+      "max_grip_kg": 29.64555456581664,
+      "cesd_prop": 0.38305028050407725,
+      "comorbidity_count": 1.3226177661913565,
+      "baseline_iadl_count": 0.3999196716984154
+    },
+    "scaler_sd": {
+      "age_years": 8.335509172126018,
+      "max_grip_kg": 8.756506575589341,
+      "cesd_prop": 0.21181023525598888,
+      "comorbidity_count": 1.077919409773582,
+      "baseline_iadl_count": 0.7798164515819407
+    },
+    "default_continuous_median": {
+      "age_years": 60.0,
+      "max_grip_kg": 28.84999942779541,
+      "cesd_prop": 0.36666666666666664,
+      "comorbidity_count": 1.0,
+      "baseline_iadl_count": 0.0
+    },
+    "default_categorical_mode": {
+      "mild_baseline_badl": 0.0,
+      "difficulty_chair_rise": 0.0,
+      "difficulty_climbing": 1.0,
+      "arthritis": 1.0,
+      "poor_or_fair_srh": 0.0
+    },
+    "charls_training_transformed_mean_for_shap": {
+      "age_years": -0.004133743526231789,
+      "max_grip_kg": -0.0005105167097401492,
+      "cesd_prop": -0.005642566351595879,
+      "comorbidity_count": 0.003550088763353318,
+      "baseline_iadl_count": -0.004580859401088219,
+      "mild_baseline_badl": 0.2131234995998933,
+      "difficulty_chair_rise": 0.46919178447586024,
+      "difficulty_climbing": 0.6156308348893038,
+      "arthritis": 0.5657508668978394,
+      "poor_or_fair_srh": 0.43504934649239796
+    },
+    "country_recalibration": {
+      "charls": {
+        "alpha": 0.0,
+        "beta": 1.0
+      },
+      "hrs": {
+        "alpha": -0.555,
+        "beta": 1.0037
+      },
+      "elsa": {
+        "alpha": -0.0813,
+        "beta": 0.9606
+      }
+    }
+  }
+}

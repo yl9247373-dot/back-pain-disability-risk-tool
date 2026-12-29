@@ -1,0 +1,8 @@
+data/raw/
+data/processed/
+*.dta
+*.parquet
+*.joblib
+__pycache__/
+.venv/
+.DS_Store

@@ -1,0 +1,87 @@
+# Cross-National Back/Waist Pain Functional Disability Prediction Configuration (v4.0)
+# Copy this file to `configs/study_config.yaml` and update the raw survey file paths
+# after obtaining authorized access from CHARLS, HRS, and UK Data Service (ELSA).
+
+project:
+  name: "cross_national_back_pain_icope_disability_ipcw4yr"
+  version: "4.0.0-frontiers-ipcw-4yr"
+  random_seed: 20261128
+  min_baseline_age: 50
+  fixed_horizon_years: 4.0
+  sensitivity_horizon_years: 4.5
+  legacy_followup_waves: 2
+
+cohorts:
+  charls:
+    country: "China"
+    role: "development_and_internal_test"
+    train_ratio: 0.70
+    entry_waves: [1, 2, 3]
+    single_wave_sync: 1
+    low_grip_cutoff_male_kg: 28.0    # AWGS 2019 low muscle strength (possible sarcopenia)
+    low_grip_cutoff_female_kg: 18.0
+    working_dta: "data/raw/charls/Working_data/charls.dta"
+    raw_dir: "data/raw/charls/Raw_data"
+  hrs:
+    country: "United States"
+    role: "external_validation_1"
+    entry_waves: [10, 11]
+    single_wave_sync: 11
+    low_grip_cutoff_male_kg: 27.0    # EWGSOP2 low muscle strength (probable sarcopenia)
+    low_grip_cutoff_female_kg: 16.0
+    working_dta: "data/raw/hrs/Working_data/hrs.dta"
+  elsa:
+    country: "England"
+    role: "external_validation_2"
+    entry_waves: [4, 6]
+    single_wave_sync: 6
+    low_grip_cutoff_male_kg: 27.0    # EWGSOP2 low muscle strength (probable sarcopenia)
+    low_grip_cutoff_female_kg: 16.0
+    working_dta: "data/raw/elsa/Working_data/elsa.dta"
+    harmonized_g3_dta: "data/raw/elsa/Raw_data/Harmonized ELSA/h_elsa_g3.dta"
+    raw_w4_dta: "data/raw/elsa/Raw_data/wave4/wave_4_elsa_data_v3.dta"
+    raw_w6_dta: "data/raw/elsa/Raw_data/wave6/wave_6_elsa_data_v2.dta"
+
+features:
+  continuous:
+    - age_years
+    - bmi_kg_m2
+    - max_grip_kg
+    - cesd_prop
+    - episodic_memory_prop
+    - comorbidity_count
+    - baseline_iadl_count
+  binary_or_ordinal:
+    - female
+    - unmarried_or_widowed
+    - living_alone
+    - edu_tier
+    - mild_baseline_badl
+    - low_grip_sarcopenia
+    - difficulty_stooping
+    - difficulty_chair_rise
+    - difficulty_lifting
+    - difficulty_climbing
+    - difficulty_walking_100m
+    - difficulty_arm_reach
+    - difficulty_coin_pickup
+    - urinary_incontinence
+    - arthritis
+    - poor_or_fair_srh
+    - vision_impairment
+    - hearing_impairment
+
+outcomes:
+  event_status_col: "event_status"
+  time_years_col: "time_years"
+  midpoint_time_col: "time_years_midpoint"
+  legacy_2w_badl5_col: "legacy_2w_badl5"
+  legacy_2w_badl6_col: "legacy_2w_badl6"
+  severe_badl3_4yr_col: "event_status_sev3"
+  any_badl1_4yr_col: "event_status_any1"
+
+modeling:
+  max_missing_rate_per_feature: 0.30
+  cv_folds: 5
+  bootstrap_iterations: 500
+  decision_curve_thresholds: [0.05, 0.50]
